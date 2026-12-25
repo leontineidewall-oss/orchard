@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070504"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/css/orchard.css"><title>ORCHARD · Docs</title><meta name="description" content="How ORCHARD works: the hourly harvest, the rules, the gold, the plant, the ledger and the API."></head><body>
+<nav class="nav solid" id="nav"><a class="logo" href="/" aria-label="orchard"><i></i>orchard</a><div class="links"><a href="/#hour">The hour</a><a href="/#tree">Your tree</a><a href="/#numbers">Numbers</a><a href="/#gold">The gold</a><a href="/#ledger">Ledger</a><a href="/docs">Docs</a><a href="/status">Status</a></div><div class="nr"><span class="clock"><i class="dot"></i><span id="utc">--:--:--</span> UTC</span><a class="btn p sm" href="/#tree">Grow your tree</a></div></nav>
+<main class="page"><div class="wrap man">
+<div class="eye"><b>ORCHARD(7)</b> · keeper manual</div>
+<h1>orchard</h1><p>Hold $ORCHARD. Every hour its creator fees buy gold and pay holders. Every wallet grows a plant.</p>
+<div class="toc"><a href="#name">1 name</a><a href="#hour">2 the hour</a><a href="#seq">3 sequence</a><a href="#rules">4 rules</a><a href="#gold">5 the gold</a><a href="#plant">6 the plant</a><a href="#growth">7 growth</a><a href="#ledger">8 the ledger</a><a href="#api">9 public api</a><a href="#limits">10 limits</a><a href="#see">11 see also</a></div>
+<h2 id="name">1 · Name</h2><p><b>orchard</b> · a pump.fun coin on Solana, supply 1,000,000,000, whose creator wallet is a keeper. The keeper claims the creator fees every hour and pays them out as XAUt0 (Tether Gold) to every eligible holder, pro rata.</p>
+<h2 id="hour">2 · The hour</h2><pre>:00  collect   claim the hour's creator fees (0.30% of every curve trade; PumpSwap creator share after graduation)
+:01  count     read every $ORCHARD account from chain; drop off-curve owners; bags under 100,000 sit out
+:02  split     share = fees × bag ÷ all eligible bags  (+ anything owed from earlier hours)
+:03  buy       Jupiter swap SOL → XAUt0, only if out ≥ 97% of market value; else wait an hour
+:04  send      5 wallets per transaction, up to 150 wallets per hour, memo "orchard · hour n"
+:05  record    write the hour to the public ledger; every paid wallet grows one leaf</pre>
+<h2 id="seq">3 · Sequence</h2><pre>  TRADERS        PUMP.FUN        KEEPER          JUPITER          HOLDERS        LEDGER
+     |  buy / sell   |               |                |                |              |
+     |--------------&gt;| creator fee   |                |                |              |
+     |               |--- :00 ------&gt;| claim          |                |              |
+     |               |               |--- :01 read every holder (RPC)  |              |
+     |               |               |--- :02 shares                   |              |
+     |               |               |--- :03 SOL ---&gt;|                |              |
+     |               |               |&lt;-- XAUt0 ------| (≥ 97% or wait)|              |
+     |               |               |--- :04 XAUt0, 5 per tx --------&gt;|              |
+     |               |               |--- :05 hour, txs, wallets -------------------&gt;|
+     |               |               |                |                | + 1 leaf     |</pre>
+<h2 id="rules">4 · Rules</h2><ul><li><b>who</b> · any wallet with ≥ 100,000 $ORCHARD at :01 whose owner is on the ed25519 curve. Pools, the curve and programs are off-curve and don't count.</li><li><b>how much</b> · this hour's fees × your bag ÷ all eligible bags.</li><li><b>in what</b> · XAUt0. One token is one troy ounce of gold.</li><li><b>at what price</b> · only if the swap returns ≥ 97% of market value, otherwise the fees wait an hour.</li><li><b>small shares</b> · under 0.002 SOL worth, a share is owed and carried forward.</li><li><b>new accounts</b> · the first payment covers the token account rent, about 0.002 SOL.</li><li><b>caps</b> · 150 wallets an hour, 5 per transaction. Wallets that don't fit go first next hour.</li><li><b>timing</b> · every hour at :00 UTC, starting at the first :00 after launch.</li><li><b>record</b> · every hour on the public ledger; every transaction carries the hour in its memo.</li><li><b>growth</b> · one leaf per hour paid, the newest one gold.</li></ul>
+<h2 id="gold">5 · The gold</h2><p><b>XAUt0</b> · mint <b>AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P</b>. The omnichain form of Tether Gold: XAUt is locked on Ethereum and XAUt0 is minted on other chains through the USDT0 network, built on LayerZero. It went live on Solana in October 2025. Physical redemption goes through Tether's own process with KYC. The home page reads its price from Jupiter and its mint and freeze authorities straight from the mint account.</p>
+<h2 id="plant">6 · The plant</h2><p>plant = f(sha256(utf8(wallet address))). 32 bytes, read in order:</p><pre>byte 00  stem curve       byte 05  green hue        byte 09-10  leaf jitter seed
+byte 01  curve phase      byte 06  green light      byte 11     facing
+byte 02  twist per leaf   byte 07  height           byte 12     coin mark
+byte 03  leaf size        byte 08  leaf roundness   byte 13     gold tone
+byte 04  leaf angle</pre><p>Same wallet, same plant, forever. Nothing is stored and nothing can be rerolled. The plant is not an NFT.</p>
+<h2 id="growth">7 · Growth</h2><pre>stage     from      looks like
+coin      0 h       a bare gold coin with your mark
+seed      1 h       a stem through the coin, two leaves, the top one gold
+sprout    24 h      a full day; the stem stretches
+sapling   168 h     a week; the plant fills out
+tree      720 h     thirty days; fully grown, newest leaf always gold</pre>
+<h2 id="ledger">8 · The ledger</h2><p>One row per hour: <b>at</b> (UTC), <b>fees</b> (SOL), <b>gold</b> (XAUt0 bought), <b>wallets</b> (paid), <b>txs</b> (signatures). Empty hours are written too, with a note.</p>
+<h2 id="api">9 · Public API</h2><pre>GET /api/orchard?a=pulse      slot, tps, SOL price
+GET /api/orchard?a=gold       XAUt0 market + mint account (authorities, supply, program)
+GET /api/orchard?a=coin       $ORCHARD market, once the mint is set
+GET /api/orchard?a=ledger     the last 48 hours and totals
+GET /api/orchard?a=tree&amp;w=   hours paid and gold received for one wallet
+GET /api/orchard?a=config     launch state</pre>
+<h2 id="limits">10 · Limits</h2><ul><li>No volume, no fees, no gold. Estimates are estimates.</li><li>The keeper is a server holding the creator key. It is trusted.</li><li>XAUt0 depends on Tether and the USDT0 network; its issuer can freeze accounts if a freeze authority is set.</li><li>Not affiliated with pump.fun, Jupiter, Tether, USDT0 or LayerZero. Not financial advice.</li></ul>
+<h2 id="see">11 · See also</h2><p><a href="/#numbers" style="text-decoration:underline">your numbers</a> · <a href="/#gold" style="text-decoration:underline">the gold, live</a> · <a href="/status" style="text-decoration:underline">status</a></p>
+</div></main>
+<footer><span>orchard · independent, not affiliated with pump.fun, Jupiter or Tether · not financial advice</span><span><a href="/">home</a> · <a href="/docs">docs</a> · <a href="/status">status</a></span></footer><button class="tbtn" id="tbtn">&gt;_ press /</button><div class="term glass" id="term"><div class="wt"><i></i><i></i><i></i><span>orchard@keeper:~</span><span class="r">esc to close</span></div><pre id="tout"></pre><form id="tf"><span>›</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help"></form></div><script src="/assets/js/config.js"></script><script type="module" src="/assets/js/page.js"></script></body></html>

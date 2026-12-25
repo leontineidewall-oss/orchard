@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORCHARD</title>
+<meta name="description" content="Money does grow on trees. Every hour, ORCHARD's creator fees buy real gold and pay it to holders. Every wallet grows a plant, one leaf for every hour it gets paid.">
+<meta name="theme-color" content="#070504">
+<meta property="og:title" content="ORCHARD"><meta property="og:description" content="Money does grow on trees. Hold $ORCHARD, get paid in gold every hour."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/orchard.css">
+<script>try{var q=new URLSearchParams(location.search);if(!sessionStorage.getItem("orchard:intro")&&!location.hash&&!q.has("nointro")&&!q.has("w")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("i")}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three.module.js","three/addons/":"/assets/vendor/addons/"}}</script>
+</head>
+<body data-s="hero">
+<canvas id="world" aria-hidden="true"></canvas><div class="veil"></div>
+
+<div id="intro" hidden><div class="bk"></div>
+  <div class="ln" data-at=".1">Every hour,</div><div class="ln" data-at=".34">the fees buy gold.</div><div class="ln" data-at=".58">And every wallet grows.</div>
+  <button class="tap" id="tap">tap for sound</button><button class="skip" id="skip">skip ›</button></div>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="/" aria-label="orchard"><i></i>orchard</a>
+  <div class="links"><a href="#hour">The hour</a><a href="#tree">Your tree</a><a href="#growth">Growth</a><a href="#numbers">Numbers</a><a href="#gold">The gold</a><a href="#ledger">Ledger</a><a href="#rules">Rules</a><a href="/docs">Docs</a></div>
+  <div class="nr"><span class="clock"><i class="dot"></i><span id="utc">--:--:--</span> UTC</span>
+    <button class="snd" id="snd" aria-label="sound"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><svg class="of" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <a class="btn p sm" id="navcta" href="#tree">Grow your tree</a></div>
+</nav>
+
+<nav class="rail" id="rail"><a href="#top" data-for="top"><span>:00 Top</span><i></i></a><a href="#hour" data-for="hour"><span>:05 The hour</span><i></i></a><a href="#tree" data-for="tree"><span>:15 Your tree</span><i></i></a><a href="#growth" data-for="growth"><span>:20 Growth</span><i></i></a><a href="#numbers" data-for="numbers"><span>:30 Numbers</span><i></i></a><a href="#gold" data-for="gold"><span>:38 The gold</span><i></i></a><a href="#ledger" data-for="ledger"><span>:45 Ledger</span><i></i></a><a href="#rules" data-for="rules"><span>:50 Rules</span><i></i></a><a href="#faq" data-for="faq"><span>:58 Questions</span><i></i></a></nav>
+
+<main>
+<section class="hero" id="top" data-s="hero">
+  <div class="wrap"><div class="half">
+    <div class="eye rv"><i class="dot"></i>A pump.fun coin on Solana · paid in gold</div>
+    <h1 class="rv">Money does grow<br><em>on trees.</em></h1>
+    <p class="lead rv">Hold $ORCHARD. Every hour, its creator fees buy real gold and send it to holders, split by bag size. Every wallet grows its own plant, one leaf for every hour it gets paid.</p>
+    <div class="cta rv"><a class="btn p" href="#tree">Grow your tree</a><a class="btn g" href="#hour">Watch one hour</a></div>
+    <div class="rv"><div class="next"><span class="lbl">Next harvest :00 UTC in</span><span class="cd" id="cd">--:--</span></div><div class="note">harvests start at the first :00 after launch</div></div>
+  </div></div>
+  <div class="strip"><div><div class="k">Gold · 1 oz</div><div class="v" id="sGold">—</div></div><div><div class="k">SOL</div><div class="v" id="sSol">—</div></div><div><div class="k">Wallets paid</div><div class="v" id="sPaid">—</div></div><div><div class="k">Gold paid out</div><div class="v" id="sOut">—</div></div></div>
+</section>
+
+<section class="pin" id="hour" data-s="hour" style="--h:640vh">
+  <div class="stick"><div class="wrap"><div class="half right">
+    <div class="eye"><b>:05</b> The hour, minute by minute</div>
+    <div class="bar" id="hbar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <div class="steps" id="hsteps">
+      <div class="step" data-i="0"><div class="min">:00 · COLLECT</div><h3>The fees come in.</h3><p>Every trade of $ORCHARD pays a creator fee. On the pump.fun curve that's 0.30% of the trade; after graduation it's the PumpSwap creator share. At :00 the keeper claims the hour's fees.</p>
+        <div class="inst glass"><div class="row"><span>fee on the curve</span><b>0.30% of every trade</b></div><div class="row"><span>fees this hour</span><b id="i0">—</b></div><div class="row"><span>claimed by</span><b>the keeper wallet</b></div></div></div>
+      <div class="step" data-i="1"><div class="min">:01 · COUNT</div><h3>Every holder, counted.</h3><p>The keeper reads every $ORCHARD account straight from the chain. Pools, the curve and other programs aren't wallets, so they drop out. Bags under 100,000 sit this hour out.</p>
+        <div class="inst glass"><div class="cnt" id="cnt"></div><div class="row" style="margin-top:12px"><span>minimum bag</span><b>100,000 ORCHARD</b></div></div></div>
+      <div class="step" data-i="2"><div class="min">:02 · SPLIT</div><h3>Split by bag.</h3><p>Your share is this hour's fees times your bag, divided by all eligible bags. Anything still owed from earlier hours is added on top.</p>
+        <div class="inst glass"><div class="row"><span>your share</span><b>fees × bag ÷ all bags</b></div><div class="row"><span>example · 1% of eligible supply</span><b>1% of the hour</b></div></div></div>
+      <div class="step" data-i="3"><div class="min">:03 · BUY</div><h3>The SOL becomes gold.</h3><p>The fees are swapped for XAUt0, Tether Gold on Solana, through Jupiter. If the swap would return less than 97% of market value, it waits for the next hour.</p>
+        <div class="inst glass"><div class="row"><span>1 XAUt0</span><b>1 troy ounce of gold</b></div><div class="row"><span>gold right now</span><b id="i3">—</b></div><div class="row"><span>worst price accepted</span><b>97% of market</b></div></div></div>
+      <div class="step" data-i="4"><div class="min">:04 · SEND</div><h3>Gold to every wallet.</h3><p>The gold goes out five wallets per transaction, up to 150 wallets an hour. Each transaction carries a memo with the hour's number. Wallets that don't fit go first next hour.</p>
+        <div class="inst glass"><div class="row"><span>per transaction</span><b>5 wallets</b></div><div class="row"><span>per hour</span><b>150 wallets</b></div><div class="row"><span>memo</span><b>orchard · hour n</b></div></div></div>
+      <div class="step" data-i="5"><div class="min">:05 · GROW</div><h3>Every plant grows a leaf.</h3><p>The hour is written to the public ledger with every transaction. Every wallet that was paid grows one new leaf. The newest leaf is always gold.</p>
+        <div class="inst glass"><div class="row"><span>leaves</span><b>1 per hour paid</b></div><div class="row"><span>written to</span><b>the public ledger</b></div></div></div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="sec" id="tree" data-s="tree" style="min-height:100vh;display:flex;align-items:center">
+  <div class="wrap"><div class="half">
+    <div class="eye rv"><b>:15</b> Your tree</div>
+    <h2 class="rv">Every wallet grows<br><em>one plant.</em></h2>
+    <p class="lead rv" style="margin-top:24px">Its shape comes from the SHA-256 of your address. Same wallet, same plant, forever. Nobody picks it and nobody can reroll it. The math runs right here in your browser.</p>
+    <form class="plant rv" id="pf"><input class="inp" id="pw" placeholder="Paste a Solana address" spellcheck="false" autocomplete="off"><button class="btn p" type="submit">Plant</button></form>
+    <div class="small rv"><button id="pr" type="button">Random wallet</button><button id="pc" type="button">Use my wallet</button></div>
+    <div class="hash rv" id="ph">sha256 —</div>
+    <div class="genes rv" id="pg"></div>
+    <div class="card glass rv"><div><div class="k">Hours paid</div><div class="v" id="pHours">—</div></div><div><div class="k">Stage</div><div class="v" id="pStage">—</div></div><div><div class="k">Gold received</div><div class="v" id="pGold">—</div></div></div>
+    <div class="share rv"><button class="btn g sm" id="pdl" type="button">Download card</button><button class="btn g sm" id="px" type="button">Post it on 𝕏</button></div>
+  </div></div>
+</section>
+
+<section class="pin" id="growth" data-s="growth" style="--h:520vh">
+  <div class="stick"><div class="wrap"><div class="half right">
+    <div class="eye"><b>:20</b> Growth</div>
+    <div class="stg" id="stg"><i>Coin</i><i>Seed</i><i>Sprout</i><i>Sapling</i><i>Tree</i></div>
+    <div class="steps" id="gsteps" style="min-height:360px">
+      <div class="step" data-i="0"><div class="min">STAGE 01 OF 05 · 0 HOURS</div><h3>A coin.</h3><p>Before its first harvest a wallet is a bare gold coin, struck with its own address. It's already in the orchard.</p></div>
+      <div class="step" data-i="1"><div class="min">STAGE 02 OF 05 · FROM 1 HOUR</div><h3>A seed breaks the coin.</h3><p>The first hour you're paid, a stem comes up through the coin with two leaves. The top one is gold.</p></div>
+      <div class="step" data-i="2"><div class="min">STAGE 03 OF 05 · FROM 24 HOURS</div><h3>A sprout.</h3><p>One full day of harvests. The stem stretches and the leaves pair up the way your genome says.</p></div>
+      <div class="step" data-i="3"><div class="min">STAGE 04 OF 05 · FROM 168 HOURS</div><h3>A sapling.</h3><p>A week of hours. The plant fills out and its gold leaf sits highest in your row.</p></div>
+      <div class="step" data-i="4"><div class="min">STAGE 05 OF 05 · FROM 720 HOURS</div><h3>A tree.</h3><p>Thirty days of gold, every hour. Fully grown. It keeps its newest leaf gold for as long as you hold.</p></div>
+    </div>
+    <div class="facts" id="gfacts"><div><div class="k">Leaves</div><div class="v" id="gL">0</div></div><div><div class="k">Height</div><div class="v" id="gH">—</div></div></div>
+  </div></div></div>
+</section>
+
+<section class="sec" id="numbers" data-s="wide">
+  <div class="wrap">
+    <div class="head"><div><div class="eye rv"><b>:30</b> Your numbers</div><h2 class="rv">What a bag<br><em>grows.</em></h2></div><p class="rv">Gold paid depends on two things: how much $ORCHARD trades and how much of the eligible supply you hold. Set both. The gold price is live.</p></div>
+    <div class="win glass rv"><div class="wt"><i></i><i></i><i></i><span>orchard://numbers</span><span class="r" id="cLive">gold —</span></div>
+      <div class="calc"><div class="in">
+        <div class="fld"><label>Your bag <b id="cBagL">10,000,000 · 1.00%</b></label><input type="range" id="cBag" min="0" max="100" step="any" value="50"></div>
+        <div class="fld"><label>Daily volume, your guess <b id="cVolL">$100K</b></label><input type="range" id="cVol" min="0" max="100" step="any" value="45"></div>
+        <div class="fld"><label>Share of supply that's eligible <b id="cEliL">60%</b></label><input type="range" id="cEli" min="10" max="95" value="60"></div>
+        <div class="fld"><label>Creator fee per trade <b id="cFeeL">0.30% · the curve</b></label><input type="range" id="cFee" min="1" max="30" value="30"></div>
+      </div><div class="out">
+        <div class="k">Gold to you, per day</div><div class="big" id="cDay">—<small>g</small></div>
+        <div class="rows"><div><span>per hour</span><b id="cHr">—</b></div><div><span>per 30 days</span><b id="cMo">—</b></div><div><span>worth, 30 days</span><b id="cUsd">—</b></div><div><span>fees from all trading, per day</span><b id="cFeeD">—</b></div><div><span>leaves in 30 days</span><b>720 · Tree</b></div></div>
+        <p class="fine">An estimate, not a promise. $ORCHARD hasn't traded yet, so volume is your guess. 0.30% is the pump.fun curve rate; after graduation PumpSwap's creator share is tiered by market cap, so slide it down. Network costs and the 97% price check can take a little off.</p>
+      </div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="gold" data-s="wide">
+  <div class="wrap">
+    <div class="head"><div><div class="eye rv"><b>:38</b> The gold</div><h2 class="rv">Real gold,<br><em>read live.</em></h2></div><p class="rv">You're paid in XAUt0, the omnichain form of Tether Gold. Each token is one troy ounce of gold held in vaults in Switzerland. Everything below is read live from Jupiter and from the token's own mint account.</p></div>
+    <div class="win glass rv"><div class="wt"><i></i><i></i><i></i><span>orchard://gold</span><span class="r" id="gAt">reading…</span></div>
+      <div class="gold"><div class="l">
+        <div class="tok"><i></i><div><b>Tether Gold</b><span>XAUt0 · on Solana</span></div></div>
+        <div class="k">Price · 1 troy ounce</div><div class="big" id="gOz" style="font-size:64px">—</div>
+        <div class="v" id="gG" style="color:var(--fg2);font-size:15px">— per gram</div>
+        <div style="margin-top:18px"><div class="chk" id="gMint"><i></i>mint authority —</div><div class="chk" id="gFrz"><i></i>freeze authority —</div><div class="chk" id="gProg"><i></i>token program —</div></div>
+        <div class="addr">mint <a id="gAddr" target="_blank" rel="noopener" href="https://solscan.io/token/AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P">AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P</a></div>
+      </div><div class="grid2">
+        <div><div class="k">24h</div><div class="v" id="g24">—</div></div><div><div class="k">1h</div><div class="v" id="g1">—</div></div><div><div class="k">Liquidity on Solana</div><div class="v" id="gLiq">—</div></div>
+        <div><div class="k">Holders on Solana</div><div class="v" id="gHol">—</div></div><div><div class="k">Supply on Solana</div><div class="v" id="gSup">—</div></div><div><div class="k">Volume 24h</div><div class="v" id="gVol">—</div></div>
+        <div style="grid-column:span 3;border-right:0"><div class="k">What one token is</div><p style="color:var(--fg2);font-size:15px;margin-top:8px;max-width:640px">XAUt is locked on Ethereum and XAUt0 is minted on other chains through the USDT0 network, built on LayerZero. Holders don't hold bars directly; redeeming for physical gold goes through Tether's own process, with KYC.</p></div>
+      </div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="ledger" data-s="wide">
+  <div class="wrap">
+    <div class="head"><div><div class="eye rv"><b>:45</b> The ledger</div><h2 class="rv">Every hour,<br><em>in public.</em></h2></div><p class="rv">Each harvest is written here with its fees, the gold bought, the wallets paid and the transactions that prove it.</p></div>
+    <div class="win glass rv"><div class="wt"><i></i><i></i><i></i><span>orchard://ledger.db</span><span class="r" id="lAt">—</span></div>
+      <table><thead><tr><th>Hour</th><th>Fees</th><th>Gold bought</th><th class="hide-m">Wallets</th><th>Proof</th></tr></thead><tbody id="lRows"><tr><td colspan="5"><div class="empty"><b>No harvest yet.</b>The first one runs at the first :00 UTC after $ORCHARD launches.</div></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" id="rules" data-s="wide">
+  <div class="wrap">
+    <div class="head"><div><div class="eye rv"><b>:50</b> The rules</div><h2 class="rv">Ten rules,<br><em>all numbers.</em></h2></div><p class="rv">The keeper follows these every hour. Nothing else decides who gets what.</p></div>
+    <div class="rules rv">
+      <div><span>01</span><b>Who</b><p>Any wallet holding at least 100,000 $ORCHARD at :01. Pools, the curve and programs don't count.</p></div>
+      <div><span>02</span><b>How much</b><p>This hour's fees × your bag ÷ all eligible bags.</p></div>
+      <div><span>03</span><b>In what</b><p>XAUt0, Tether Gold on Solana. One token is one troy ounce.</p></div>
+      <div><span>04</span><b>At what price</b><p>Only if the swap returns at least 97% of market value. Otherwise it waits an hour.</p></div>
+      <div><span>05</span><b>Small shares</b><p>Under 0.002 SOL worth, a share is owed and carried forward. Never dropped.</p></div>
+      <div><span>06</span><b>New accounts</b><p>Your first payment covers the token account rent, about 0.002 SOL.</p></div>
+      <div><span>07</span><b>Caps</b><p>150 wallets an hour, 5 per transaction. Whoever doesn't fit goes first next hour.</p></div>
+      <div><span>08</span><b>Timing</b><p>Every hour at :00 UTC, from the first :00 after launch.</p></div>
+      <div><span>09</span><b>Record</b><p>Every hour written to the public ledger, with a memo naming the hour on every transaction.</p></div>
+      <div><span>10</span><b>Growth</b><p>One leaf per hour paid, the newest one gold. Same wallet, same plant.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hood" data-s="wide">
+  <div class="wrap">
+    <div class="head"><div><div class="eye rv"><b>:54</b> Under the hood</div><h2 class="rv">Who does<br><em>what.</em></h2></div><p class="rv">One keeper, three outside programs, one public record.</p></div>
+    <div class="win glass rv"><div class="wt"><i></i><i></i><i></i><span>orchard://keeper</span></div>
+      <table><thead><tr><th>Step</th><th>What happens</th><th class="hide-m">Uses</th><th>Checked</th></tr></thead><tbody>
+        <tr><td><b>:00</b></td><td>Claim the hour's creator fees</td><td class="hide-m">pump.fun · PumpSwap</td><td>fees land in the keeper</td></tr>
+        <tr><td><b>:01</b></td><td>Read every holder</td><td class="hide-m">Solana RPC</td><td>off-curve owners dropped</td></tr>
+        <tr><td><b>:02</b></td><td>Work out every share</td><td class="hide-m">the keeper</td><td>shares add up to the fees</td></tr>
+        <tr><td><b>:03</b></td><td>Swap SOL for XAUt0</td><td class="hide-m">Jupiter</td><td>≥ 97% of market value</td></tr>
+        <tr><td><b>:04</b></td><td>Send the gold</td><td class="hide-m">SPL Token · Memo</td><td>5 per tx · 150 per hour</td></tr>
+        <tr><td><b>:05</b></td><td>Write the hour</td><td class="hide-m">public ledger</td><td>every tx linked</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" id="not" data-s="wide">
+  <div class="wrap">
+    <div class="head"><div><div class="eye rv"><b>:56</b> What it is not</div><h2 class="rv">Plain<br><em>limits.</em></h2></div><p class="rv">Gold pays out only when people trade. Read these before you buy.</p></div>
+    <div class="nots">
+      <div class="glass rv"><b>Not a promise of income.</b><p>No trading means no fees, and no fees means no gold. Some hours will be small, some empty.</p></div>
+      <div class="glass rv"><b>The keeper is trusted.</b><p>It's a server holding the creator key. Every move it makes is on chain and on the ledger, but it does run the hour.</p></div>
+      <div class="glass rv"><b>Gold tokens carry issuer risk.</b><p>XAUt0 depends on Tether and the USDT0 network. Check the live freeze authority above. Gold's price moves too.</p></div>
+      <div class="glass rv"><b>Not affiliated.</b><p>Not affiliated with pump.fun, Jupiter, Tether, USDT0 or LayerZero.</p></div>
+      <div class="glass rv"><b>Not financial advice.</b><p>A memecoin is a memecoin. Only use money you can lose.</p></div>
+      <div class="glass rv"><b>The plant is not an NFT.</b><p>It's drawn from your address. Nothing to buy, sell or transfer. Move your bag and your new wallet grows its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" data-s="wide">
+  <div class="wrap">
+    <div class="head"><div><div class="eye rv"><b>:58</b> Questions</div><h2 class="rv">Asked<br><em>often.</em></h2></div><p class="rv">More in the <a href="/docs" style="text-decoration:underline;text-underline-offset:4px">docs</a>.</p></div>
+    <div class="faq rv">
+      <details><summary>Do I have to do anything to get paid?</summary><p>No. Hold at least 100,000 $ORCHARD in a normal wallet and the gold arrives every hour you're eligible. No signing, no claiming.</p></details>
+      <details><summary>Can I be paid in SOL instead?</summary><p>No. Every share is paid in XAUt0. One asset keeps every hour simple and checkable.</p></details>
+      <details><summary>Where do I see my gold?</summary><p>It's an ordinary token in your wallet, shown as Tether Gold (XAUt0). You can hold it, send it or swap it like anything else.</p></details>
+      <details><summary>What if nobody trades in an hour?</summary><p>Then there's nothing to harvest. The hour is written to the ledger as empty and no leaf grows.</p></details>
+      <details><summary>How is my plant made?</summary><p>Your address is hashed with SHA-256. Each of the 32 bytes sets one thing: stem curve, leaf size, twist, colour, height, the mark on your coin. Anyone can redo the math.</p></details>
+      <details><summary>Why do I need 100,000?</summary><p>Every payment costs network fees. Below that bag, an hour's share would be smaller than the cost of sending it. Smaller shares are carried forward until they're worth sending.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="end" data-s="close"><div class="wrap">
+  <h2 class="rv">Plant a bag.<br><em>Grow gold.</em></h2>
+  <div class="cta rv"><a class="btn p" id="endcta" href="#tree">Grow your tree</a><a class="btn g" href="#top" id="again">Watch it again</a></div>
+</div></section>
+</main>
+<footer><span>orchard · independent, not affiliated with pump.fun, Jupiter or Tether · not financial advice</span><span><a href="/docs">docs</a> · <a href="/status">status</a> · <a href="#top">back to the top ↑</a></span></footer>
+
+<button class="tbtn" id="tbtn">&gt;_ press /</button>
+<div class="term glass" id="term"><div class="wt"><i></i><i></i><i></i><span>orchard@keeper:~</span><span class="r">esc to close</span></div><pre id="tout"></pre><form id="tf"><span>›</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help"></form></div>
+<div class="toast glass" id="toast"></div>
+<script src="/assets/js/config.js"></script>
+<script type="module" src="/assets/js/home.js"></script>
+</body>
+</html>
